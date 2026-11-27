@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { track } from '../lib/track.js';
+import ResumePicker from './ResumePicker.jsx';
 
 // Kept in document order so clicking straight down the nav never jumps backward.
 const links = [
@@ -15,6 +15,7 @@ export default function Nav() {
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   useEffect(() => {
     const ids = links.map(l => l.href.slice(1));
@@ -83,20 +84,21 @@ export default function Nav() {
         ))}
       </div>
       <div className="nav-actions">
-        <a
-          href="/Shishir_Kumar_Laad_Resume_8.pdf"
+        <button
+          type="button"
           className="nav-resume"
-          download
           aria-label="Download Resume"
-          onClick={() => { track('resume_download'); setOpen(false); }}
+          aria-haspopup="dialog"
+          onClick={() => { setPickerOpen(true); setOpen(false); }}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M5 21h14" />
           </svg>
           <span>Download Resume</span>
-        </a>
+        </button>
         <a href="#contact" className="nav-cta" onClick={() => setOpen(false)}>Get in touch</a>
       </div>
+      <ResumePicker open={pickerOpen} onClose={() => setPickerOpen(false)} />
     </nav>
   );
 }

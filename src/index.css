@@ -92,6 +92,49 @@ ul { list-style: none; }
 .nav-resume svg { width: 15px; height: 15px; flex-shrink: 0; }
 .nav-resume:hover { background: var(--amber-light); transform: translateY(-1px); }
 .nav.compact .nav-resume { padding: 7px 15px; font-size: 0.8rem; }
+button.nav-resume { border: 0; cursor: pointer; font-family: inherit; }
+
+/* Resume role picker (native <dialog>) */
+.resume-picker {
+  margin: auto; padding: 0; border: 0; background: transparent;
+  width: min(460px, calc(100vw - 32px)); max-width: none;
+  color: var(--text-dark);
+}
+.resume-picker::backdrop { background: rgba(20,23,31,0.6); backdrop-filter: blur(3px); }
+.resume-picker[open] { animation: resume-pop 0.22s ease; }
+@keyframes resume-pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+.resume-picker-card {
+  position: relative;
+  background: var(--cream-card); border-radius: var(--radius);
+  padding: 30px 28px 26px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+}
+.resume-picker-card h2 {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+  line-height: 1.3; margin: 0 32px 20px 0;
+}
+.resume-picker-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: transparent; border: 0; cursor: pointer; color: var(--text-muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.resume-picker-close:hover { background: var(--cream); color: var(--text-dark); }
+.resume-picker-close svg { width: 18px; height: 18px; }
+.resume-picker-options { display: flex; flex-direction: column; gap: 10px; }
+.resume-picker-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--cream);
+  font-weight: 600; font-size: 0.95rem;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.resume-picker-option:hover,
+.resume-picker-option:focus-visible {
+  border-color: var(--amber); background: #fff; transform: translateY(-1px);
+  outline: none;
+}
 
 .nav-cta {
   background: rgba(255,255,255,0.1);
